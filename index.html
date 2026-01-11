@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number!</title>
+    <style>
+        /* General body styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Card container */
+        .game-container {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2em;
+            color: #ffd700;
+        }
+
+        p {
+            font-size: 1.1em;
+            margin: 15px 0;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            width: 80px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            background-color: #ffd700;
+            color: #000;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ffbf00;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            min-height: 40px;
+        }
+
+        #previous-guesses {
+            margin-top: 15px;
+            font-size: 0.95em;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1> Guess the Number!</h1>
+        <p>I'm thinking of a number between 1 and 20. You have 6 attempts.
+            Made by Chinmay Singh Butola for ASDAN
+        </p>
+        <input type="number" id="guessInput" min="1" max="20" placeholder="1-20">
+        <button onclick="makeGuess()">Guess</button>
+        <p id="message"></p>
+        <p id="previous-guesses"></p>
+    </div>
+
+    <script>
+        const targetNumber = Math.floor(Math.random() * 20) + 1;
+        let attemptsLeft = 6;
+        let previousGuesses = [];
+
+        function makeGuess() {
+            const input = document.getElementById("guessInput");
+            const guess = Number(input.value);
+            const message = document.getElementById("message");
+            const prev = document.getElementById("previous-guesses");
+
+            if (!guess || guess < 1 || guess > 20) {
+                message.textContent = "Please enter a number between 1 and 20.";
+                return;
+            }
+
+            if (previousGuesses.includes(guess)) {
+                message.textContent = `You already guessed ${guess}. Try a different number.`;
+                return;
+            }
+
+            previousGuesses.push(guess);
+
+            if (guess === targetNumber) {
+                message.textContent = `🎉 Congratulations! You guessed it right. The number was ${targetNumber}.`;
+                input.disabled = true;
+                return;
+            }
+
+            attemptsLeft--;
+
+            if (attemptsLeft === 0) {
+                message.textContent = `❌ Game over! The number was ${targetNumber}.`;
+                input.disabled = true;
+                return;
+            }
+
+            if (guess < targetNumber) {
+                message.textContent = `⬆️ Too low! You have ${attemptsLeft} guess${attemptsLeft > 1 ? 'es' : ''} left.`;
+            } else {
+                message.textContent = `⬇️ Too high! You have ${attemptsLeft} guess${attemptsLeft > 1 ? 'es' : ''} left.`;
+            }
+
+            prev.textContent = `Previous guesses: ${previousGuesses.join(', ')}`;
+            input.value = "";
+            input.focus();
+        }
+    </script>
+    
+</body>
+</html>
